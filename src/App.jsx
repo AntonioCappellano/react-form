@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Articles from "./components/Articles";
-
+import Form from "./components/form";
 export default function App() {
   const [currentArticles, setCurrentArticles] = useState([
     "articolo 1",
@@ -8,10 +8,9 @@ export default function App() {
     "articolo 3",
     "articolo 4",
   ]);
-  const [inputTitle, setInputTitle] = useState("Inserisci titolo");
+  const [inputTitle, setInputTitle] = useState("");
 
   function deleteArticle(e, indexArticle) {
-    console.log(e.target);
     currentArticles.splice(indexArticle, 1);
     setCurrentArticles([...currentArticles]);
   }
@@ -24,28 +23,12 @@ export default function App() {
           onDeleteArticle={deleteArticle}
         />
 
-        <form>
-          <input
-            type="text"
-            value={inputTitle}
-            onChange={(e) => {
-              setInputTitle(e.target.value);
-              console.log(inputTitle);
-            }}
-          ></input>
-          <button
-            className="btn btn-primary"
-            onClick={(e) => {
-              e.preventDefault();
-
-              setCurrentArticles([...currentArticles, inputTitle]);
-
-              console.log(currentArticles);
-            }}
-          >
-            Aggiungi
-          </button>
-        </form>
+        <Form
+          inputTitle={inputTitle}
+          setInputTitle={setInputTitle}
+          currentArticles={currentArticles}
+          setCurrentArticles={setCurrentArticles}
+        />
       </div>
     </>
   );
