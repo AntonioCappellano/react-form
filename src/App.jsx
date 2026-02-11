@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Articles from "./components/Articles";
 
 export default function App() {
   const [currentArticles, setCurrentArticles] = useState([
@@ -18,27 +19,11 @@ export default function App() {
   return (
     <>
       <div className="container">
-        <h1>Articoli</h1>
-        <ul className="list-group">
-          {currentArticles.map((article, index) => (
-            <li
-              key={index}
-              className="list-group-item d-flex justify-content-between"
-            >
-              {article}
+        <Articles
+          currentArticles={currentArticles}
+          onDeleteArticle={deleteArticle}
+        />
 
-              <a
-                href="#"
-                data-id={index}
-                onClick={(e) => {
-                  deleteArticle(e, index);
-                }}
-              >
-                Elimina
-              </a>
-            </li>
-          ))}
-        </ul>
         <form>
           <input
             type="text"
